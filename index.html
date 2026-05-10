@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Nisha Ma'am 🌸</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- ✨ Sparkle Cursor Script -->
+  <script type="text/javascript">
+  var colours = ['#FFD1DC', '#E6E6FA', '#FFFDD0', '#FFDAB9', '#F5F5DC']; 
+  var minisize = 12; 
+  var maxisize = 22; 
+  var stars = 40; 
+  var x = 400;
+  var y = 300;
+  var swide = 800;
+  var shigh = 600;
+  var star_elements = [];
+  var star_x = [];
+  var star_y = [];
+  var star_s = [];
+
+  window.onload = function() {
+    if (document.getElementById) {
+      for (var i = 0; i < stars; i++) {
+        var star = document.createElement("div");
+        star.style.position = "absolute";
+        star.style.visibility = "hidden";
+        star.style.zIndex = "10000";
+        star.style.color = colours[i % colours.length];
+        star.style.pointerEvents = "none";
+        star.innerHTML = "✦"; // Sparkle character
+        document.body.appendChild(star);
+        star_elements[i] = star;
+        star_y[i] = false;
+      }
+      set_width();
+      sparkle();
+    }
+  };
+
+  function sparkle() {
+    for (var c = 0; c < stars; c++) {
+      if (star_y[c] === false) {
+        star_elements[c].style.left = (star_x[c] = x) + "px";
+        star_elements[c].style.top = (star_y[c] = y) + "px";
+        star_elements[c].style.fontSize = minisize + "px";
+        star_elements[c].style.visibility = 'visible';
+        star_s[c] = minisize;
+        break;
+      }
+    }
+    for (var c = 0; c < stars; c++) {
+      if (star_y[c] !== false) update_star(c);
+    }
+    setTimeout(sparkle, 40);
+  }
+
+  function update_star(i) {
+    star_y[i] += star_s[i] / minisize + i % 2;
+    star_x[i] += (i % 5 - 2) / 5;
+    if (star_y[i] > shigh + sdown()) {
+      star_elements[i].style.visibility = "hidden";
+      star_y[i] = false;
+    } else {
+      star_elements[i].style.top = star_y[i] + "px";
+      star_elements[i].style.left = star_x[i] + "px";
+    }
+  }
+
+  document.onmousemove = function(e) {
+    if (e) { y = e.pageY; x = e.pageX; }
+  };
+
+  function set_width() {
+    swide = window.innerWidth;
+    shigh = window.innerHeight;
+  }
+  function sdown() { return window.pageYOffset || document.documentElement.scrollTop; }
+  window.onresize = set_width;
+  </script>
+</head>
+
+<body>
+  <!-- 👇 Your entire original content (untouched) -->
+  <!-- START -->
+  <div id="wrapper">
+    <div class="flag__birthday">
+      <img src="./images/1.png" alt="" width="350" class="flag__left">
+      <img src="./images/1.png" alt="" width="350" class="flag__right">
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <div class="title">
+          <h1 class="happy">
+            <span style="--t: 4s;">N</span>
+            <span style="--t: 4.2s;">i</span>
+            <span style="--t: 4.4s;">s</span>
+            <span style="--t: 4.6s;">h</span>
+            <span style="--t: 4.8s;">a</span>
+            <span style="--t: 5.0s;">&nbsp;</span>
+            <span style="--t: 5.2s;">M</span>
+            <span style="--t: 5.4s;">a</span>
+            <span style="--t: 5.6s;">'</span>
+            <span style="--t: 5.8s;">a</span>
+            <span style="--t: 6.0s;">m</span>
+          </h1>
+          <h1 class="birthday">
+            <span style="--t: 6.2s;">H</span>
+            <span style="--t: 6.4s;">a</span>
+            <span style="--t: 6.6s;">p</span>
+            <span style="--t: 6.8s;">p</span>
+            <span style="--t: 7.0s;">y</span>
+            <span style="--t: 7.2s;">&nbsp;</span>
+            <span style="--t: 7.4s;">B</span>
+            <span style="--t: 7.6s;">'</span>
+            <span style="--t: 7.8s;">D</span>
+            <span style="--t: 8.0s;">a</span>
+            <span style="--t: 8.2s;">y</span>
+          </h1>
+          <div class="hat">
+            <img src="./images/hat.png" alt="" width="130">
+          </div>
+        </div>
+
+        <div class="date__of__birth">
+          <span></span>
+        </div>
+
+        <div class="btn">
+          <button id="btn__letter">
+            With Respect & Gratitude
+            <i class="fa-solid fa-graduation-cap"></i>
+          </button>
+        </div>
+        
+        <!-- Floating Quotes -->
+        <div class="floating-quotes">
+          <span class="quote q1">may 10th</span>
+          <span class="quote q2">Thank You Ma'am</span>
+          <span class="quote q3">Our Inspiration</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="box__account">
+          <div class="image">
+            <img src="./images/nisha.png" alt="Nisha Ma'am">
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-star"></i>
+            <span>Nisha Ma'am</span>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="balloon_one">
+            <img width="100px" src="./images/balloon1.png" alt="">
+          </div>
+          <div class="balloon_two">
+            <img width="100px" src="./images/balloon2.png" alt="">
+          </div>
+          <div class="mewmew-hero">
+            <img src="./images/mewmew.gif" alt="">
+          </div>
+        </div>
+
+        <div class="cricle">
+          <div class="text__cricle">
+            <span style="--i: 1;">M</span>
+            <span style="--i: 2;">A</span>
+            <span style="--i: 3;">Y</span>
+            <span style="--i: 4;">-</span>
+            <span style="--i: 5;">1</span>
+            <span style="--i: 6;">0</span>
+            <span style="--i: 7;">T</span>
+            <span style="--i: 8;">H</span>
+            <span style="--i: 9;">-</span>
+            <span style="--i: 10;">✨</span>
+            <span style="--i: 11;">-</span>
+            <span style="--i: 12;">✨</span>
+            <span style="--i: 13;">-</span>
+            <span style="--i: 14;">-</span>
+            <span style="--i: 15;">-</span>
+          </div>
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="decorate_star star1" style="--t: 15s;"></div>
+    <div class="decorate_star star2" style="--t: 15.2s;"></div>
+    <div class="decorate_star star3" style="--t: 15.4s;"></div>
+    <div class="decorate_star star4" style="--t: 15.6s;"></div>
+    <div class="decorate_star star5" style="--t: 15.8s;"></div>
+
+    <div class="decorate_flower--one" style="--t: 15s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--two" style="--t: 15.3s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--three" style="--t: 15.6s;">
+      <img width="20" src="./images/decorate_flower.png" alt="">
+    </div>
+
+    <div class="decorate_bottom">
+      <img src="./images/decorate.png" alt="" width="100">
+    </div>
+    <div class="smiley__icon">
+      <img src="./images/smiley_icon.png" alt="" width="100">
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control">
+      <button id="music-toggle"><i class="fa-solid fa-music"></i></button>
+      <audio id="bg-music" loop>
+        <source src="brithday song.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <!-- Letter Box -->
+    <div class="box__letter">
+      <div class="letter__border">
+        <div class="letter">
+          <div class="title__letter"></div>
+          <div class="content__letter">
+            <div class="left">
+              <img id="heart__letter" src="./images/nisha.png" alt="Nisha Ma'am">
+              <div class="sparkles-container">
+                <i class="fa-solid fa-star sparkle s1" style="--t: 0.2s"></i>
+                <i class="fa-solid fa-flower-tulip sparkle s2" style="--t: 0.4s"></i>
+                <i class="fa-solid fa-book sparkle s3" style="--t: 0.6s"></i>
+                <i class="fa-solid fa-graduation-cap sparkle s4" style="--t: 0.8s"></i>
+              </div>
+            </div>
+            <div class="right">
+              <div class="love__img">
+                <i class="fa-solid fa-cake-candles" style="font-size: 5rem; color: var(--color-text-pink);"></i>
+              </div>
+              <div class="text__letter">
+                <p></p>
+              </div>
+              <div class="signature">
+                — Your Student ❤️
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="close">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Original script unchanged -->
+  <script>
+    let datetxt = "May 10th ✨";
+    let datatxtletter = "Dear Nisha Ma'am,\n\nWishing you a very Happy Birthday 🎂\n\nThank you for always guiding, supporting, and inspiring us. We are truly lucky to have a teacher like you.\n\nMay your life always be filled with happiness, good health, and success 🌸\n\nTeachers plant seeds of knowledge that grow forever 🌱";
+    let titleLetter = "To Nisha Ma'am ❤️";
+    let charArrDate = datetxt.split('');
+    let charArrDateLetter = datatxtletter.split('');
+    let charArrTitle = titleLetter.split('');
+    let currentIndex = 0;
+    let currentIndexLetter = 0;
+    let currentIndexTitle = 0;
+    let date__of__birth = document.querySelector(".date__of__birth span");
+    let text__letter = document.querySelector(".text__letter p");
+
+    // Music Control
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicToggle.innerHTML = '<i class="fa-solid fa-music"></i>';
+      } else {
+        bgMusic.play();
+        musicToggle.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Confetti Function
+    function fireConfetti() {
+      const isMobile = window.innerWidth < 658;
+      confetti({
+        particleCount: isMobile ? 100 : 150,
+        spread: isMobile ? 60 : 70,
+        origin: { y: isMobile ? 0.8 : 0.6 },
+        colors: ['#FFD1DC', '#B8A2CF', '#FF8BA7']
+      });
+    }
+
+    setTimeout(function(){
+      timeDatetxt = setInterval(function(){
+        if(currentIndex < charArrDate.length){
+          date__of__birth.textContent += charArrDate[currentIndex];
+          currentIndex++;
+        } else {
+          let i = document.createElement("i");
+          i.className = "fa-solid fa-star";
+          document.querySelector(".date__of__birth").prepend(i);
+          document.querySelector(".date__of__birth").appendChild(i.cloneNode(true));
+          clearInterval(timeDatetxt);
+        }
+      },100)
+    },10000);
+
+    var intervalContent;
+    var intervalTitle;
+    $("#btn__letter").on("click", function(){
+      fireConfetti();
+      $(".box__letter").css("display", "flex").hide().fadeIn();
+      $(".letter__border").show(); // Ensure content is shown
+      fireConfetti();
+      
+      setTimeout(function(){
+        intervalTitle = setInterval(function(){
+          if(currentIndexTitle < charArrTitle.length){
+            document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
+            currentIndexTitle++;
+          } else {
+            clearInterval(intervalTitle);
+          }
+        },50);
+      },500);
+
+      setTimeout(function(){
+        document.querySelector("#heart__letter").classList.add("animationOp");
+        document.querySelector(".love__img").classList.add("animationOp");
+      },1000);
+
+      setTimeout(function(){
+        intervalContent = setInterval(function(){
+          if(currentIndexLetter < charArrDateLetter.length){
+            if (charArrDateLetter[currentIndexLetter] === '\n') {
+              text__letter.innerHTML += '<br>';
+            } else {
+              text__letter.textContent += charArrDateLetter[currentIndexLetter];
+            }
+            currentIndexLetter++;
+          } else {
+            clearInterval(intervalContent);
+          }
+        },20);
+      },1500);
+    });
+
+    $(".close").on("click", function(){
+      clearInterval(intervalContent);
+      document.querySelector(".title__letter").textContent = "";
+      text__letter.textContent = "";
+      currentIndexLetter = 0;
+      currentIndexTitle = 0;
+      document.querySelector("#heart__letter").classList.remove("animationOp");
+      document.querySelector(".love__img").classList.remove("animationOp");
+      $(".box__letter").fadeOut();
+      $(".letter__border").slideUp();
+    });
+  </script>
+</body>
+</html>
